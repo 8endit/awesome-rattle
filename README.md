@@ -182,7 +182,8 @@ A proof shows that code meets its contract, not that the contract asks for the r
 
 ## Ports and backends
 
-- [rattle (arm64 macOS)](https://github.com/punnerud/rattle) - A fork that ports Rattle to Apple Silicon with a new arm64 backend. Small programs run natively, proofs are skipped for now, and the whole compiler does not build yet.
+- [punnerud/rattle](https://github.com/punnerud/rattle) - A fork that ports Rattle to Apple Silicon with a new arm64 backend. Small programs run natively, proofs are skipped for now, and the whole compiler does not build yet.
+- [xymoxy/rattle](https://github.com/xymoxy/rattle) - A fork with an ARM64 Mach-O backend that reports a self-hosting build on Apple Silicon, in which two successive compiler stages come out bit-for-bit identical. Its README notes that this backend is not verified against any ARM64 or Darwin model.
 - [rattle-wasm](https://github.com/mikamika06/rattle-wasm) - A WebAssembly backend built by Rattle's own compiler, tested by comparing program output with upstream's interpreter.
 - [rattle-lean](https://github.com/duckki/rattle-lean) - A Lean port of Rattle's MIR syntax and semantics from AnTT, with a file reader and an interpreter.
 - [Rattle ALU](https://github.com/innovisora-ai/rattle-alu) - Translates scalar MIR from the reference front end into Google XLS IR and emits Verilog, with equivalence checks and LUT counts for an 8-bit ALU.
@@ -200,6 +201,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [ratio](https://github.com/xuckless/ratio) - An async I/O runtime on io_uring with stackless tasks on work-stealing workers, being proved in stages.
 - [Raxum](https://github.com/KiwiPopLLC/raxum) - An experimental HTTP router that runs on Rokio.
 - [Fang](https://github.com/grandimam/fang) - A Flask-like web framework built on a request parser that is proved safe.
+- [RattleWire](https://github.com/relationalproof/RattleWire) - An HTTP/1.1 and WebSocket library in three crates: a protocol core for applications that own their event loop, an epoll runtime and a handler API. Contracts cover WebSocket decoding, encoding and fragment assembly. HTTP verification is partial, and builds joined with the experimental io_uring host have no end-to-end verdict.
 - [Akashi](https://github.com/relationalproof/akashi) - An experimental HTTP framework with a Hono-inspired API, middleware and an epoll runtime. Proofs cover the radix router against a linear-scan specification and the HTTP parser against a byte-level one. The rest relies on tests.
 
 ### Serialization and formats
@@ -225,7 +227,6 @@ According to their READMEs, the projects in the first four groups build with Rat
 - [ratdis](https://github.com/mikolalysenko/ratdis) - A minimal Redis-compatible string cache over RESP2 and RESP3, with a proof ledger and release criteria. Work in progress.
 - [ratgnix](https://github.com/mikolalysenko/ratgnix) - A research experiment toward an nginx-like reverse proxy whose `main` is proved never to panic, with a written proof plan.
 - [RattleKV](https://github.com/relationalproof/RattleKV) - An experimental in-memory key-value server that speaks a subset of Redis's RESP2, with AnTT proofs of its storage operations and byte-for-byte comparisons against Redis 7.2.4.
-- [RattleWire](https://github.com/relationalproof/RattleWire) - A loopback-only HTTP/1.1 and WebSocket echo server that compares a pure Rattle epoll loop with an experimental io_uring host over one protocol parser. The proof covers the frame-length contract, and the io_uring build has no end-to-end verdict.
 - [QEDB](https://github.com/relationalproof/qedb) - An alpha SQL database with a B+ tree, snapshot isolation and a write-ahead log, with machine-checked contracts for selected parts of the engine. Supports one table with two integer columns so far.
 
 ### Virtual machines and compilers
