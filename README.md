@@ -25,6 +25,9 @@ Every link was opened before it was listed, last on 2026-12-19. A project's stat
   - [AI agents](#ai-agents)
 - [Ports and backends](#ports-and-backends)
 - [Libraries](#libraries)
+  - [Async and web](#async-and-web)
+  - [Serialization and formats](#serialization-and-formats)
+  - [Text, cryptography and randomness](#text-cryptography-and-randomness)
 - [Programs](#programs)
   - [Built by Rattle](#built-by-rattle)
   - [Rust-dialect ports awaiting a Rattle build](#rust-dialect-ports-awaiting-a-rattle-build)
@@ -185,18 +188,26 @@ A proof shows that code meets its contract, not that the contract asks for the r
 
 ## Libraries
 
+### Async and web
+
 - [Rokio](https://github.com/KiwiPopLLC/rokio) - A single-threaded async runtime with scoped task groups. Experimental, and built without proofs.
-- [Raxum](https://github.com/KiwiPopLLC/raxum) - An experimental HTTP router that runs on Rokio.
-- [Ravel](https://github.com/KiwiPopLLC/ravel) - Format-independent serialization with derive macros, after Serde's data model. [Ravel JSON](https://github.com/KiwiPopLLC/ravel-json) is its JSON adapter.
 - [coil](https://github.com/chalfel/coil) - A thread-per-core async runtime with timers, channels and TCP. Builds with every proof checked, so it is proved memory safe, and has no functional contracts yet.
 - [ratio](https://github.com/xuckless/ratio) - An async I/O runtime on io_uring with stackless tasks on work-stealing workers, being proved in stages.
+- [Raxum](https://github.com/KiwiPopLLC/raxum) - An experimental HTTP router that runs on Rokio.
 - [Fang](https://github.com/grandimam/fang) - A Flask-like web framework built on a request parser that is proved safe.
+
+### Serialization and formats
+
+- [Ravel](https://github.com/KiwiPopLLC/ravel) - Format-independent serialization with derive macros, after Serde's data model. [Ravel JSON](https://github.com/KiwiPopLLC/ravel-json) is its JSON adapter.
+- [Rason](https://github.com/relationalproof/rason) - An experimental JSON parser and serializer with borrowed strings and typed derives. AnTT proofs cover selected operations such as number recognition and SIMD string scanning, and it is tested against JSONTestSuite.
+- [rattle-json](https://github.com/Zdgsd/rattle-json) - JSON parsing and emitting as a dialect port: proved safe, not proved correct.
+- [rattle-png](https://github.com/image-rt/rattle-png) - An experimental standalone PNG codec in Rattle and AnTT.
+
+### Text, cryptography and randomness
+
 - [rattle-hangul](https://github.com/kmsk99/rattle-hangul) - A port of the es-hangul Korean text library in which every function is proved to match its specification and to terminate without panics.
 - [sidewinder](https://github.com/oddurs/sidewinder) - ChaCha20 in scalar, SIMD and AVX2 tiers, each proved equivalent to one RFC 8439 specification.
 - [rattle-rng](https://github.com/ngomes82/rattle-rng) - Seeded SplitMix32 and SplitMix64 generators with constant-time random access, for deterministic simulation across workers.
-- [rattle-png](https://github.com/image-rt/rattle-png) - An experimental standalone PNG codec in Rattle and AnTT.
-- [Rason](https://github.com/relationalproof/rason) - An experimental JSON parser and serializer with borrowed strings and typed derives. AnTT proofs cover selected operations such as number recognition and SIMD string scanning, and it is tested against JSONTestSuite.
-- [rattle-json](https://github.com/Zdgsd/rattle-json) - JSON parsing and emitting as a dialect port: proved safe, not proved correct.
 
 ## Programs
 
