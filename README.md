@@ -284,6 +284,7 @@ Work that uses the proof assistant on its own, with no Rattle code.
 
 - [lahavi/awesome-rattle](https://github.com/lahavi/awesome-rattle) - Another community list, with press coverage of the release.
 - [mikamika06/awesome-rattle](https://github.com/mikamika06/awesome-rattle) - Another community list, with a DOI link for each paper in upstream's acknowledgments.
+- [Rattle Index](https://rattle-index.vencrow.chatgpt.site/) - Tracks Rattle and AnTT projects at specific commits. Its Proof CI entries link to successful jobs and explain which properties each job checked. ([source](https://rattle-index.vencrow.chatgpt.site/index.json))
 
 ## Contributing
 
