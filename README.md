@@ -174,7 +174,7 @@ A proof shows that code meets its contract, not that the contract asks for the r
 - [codeql-rattle](https://github.com/flisk-sh/codeql-rattle) - Lexer-based checks of `.rt` and Bazel files that report to GitHub code scanning through SARIF. It does not use CodeQL.
 - [rattle-specgap](https://github.com/Mukkandi-Sridhar/rattle-specgap) - Differential fuzzing of AnTT's fast kernel against its proved kernel, and fuzzing of the grammar specification for gaps between text and intent.
 - [Guarantee Lab](https://github.com/trapperl/guarantee-lab) - A research prototype that checks a small Rattle function and its contract against an independent policy over every input, using its own interpreter for a limited fragment.
-- [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) - A Rust CLI for porting one pure function: it records the original, replays recorded and held-out inputs against the port, mines candidate contracts and has Rattle prove the accepted ones. Its gate is tested against fifteen deliberately cheating ports. Limited to functions over unsigned integers and booleans.
+- [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) - A Rust CLI for porting one pure function: it records the original, replays recorded and held-out inputs against the port, mines candidate contracts and hands the accepted ones to Rattle to prove. Its gate is tested against fifteen deliberately cheating ports on a fake toolchain, and it has not yet been run against a real Rattle build. Limited to functions over unsigned integers and booleans.
 
 ### AI agents
 
