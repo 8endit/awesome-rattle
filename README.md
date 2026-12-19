@@ -200,6 +200,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [ratio](https://github.com/xuckless/ratio) - An async I/O runtime on io_uring with stackless tasks on work-stealing workers, being proved in stages.
 - [Raxum](https://github.com/KiwiPopLLC/raxum) - An experimental HTTP router that runs on Rokio.
 - [Fang](https://github.com/grandimam/fang) - A Flask-like web framework built on a request parser that is proved safe.
+- [Akashi](https://github.com/relationalproof/akashi) - An experimental HTTP framework with a Hono-inspired API, middleware and an epoll runtime. Proofs cover the radix router against a linear-scan specification and the HTTP parser against a byte-level one. The rest relies on tests.
 
 ### Serialization and formats
 
