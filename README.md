@@ -28,6 +28,7 @@ Every link was opened before it was listed, last on 2026-12-19. A project's stat
   - [Async and web](#async-and-web)
   - [Serialization and formats](#serialization-and-formats)
   - [Text, cryptography and randomness](#text-cryptography-and-randomness)
+  - [Algorithms and data](#algorithms-and-data)
 - [Programs](#programs)
   - [Servers and databases](#servers-and-databases)
   - [Virtual machines and compilers](#virtual-machines-and-compilers)
@@ -120,9 +121,6 @@ Everything official lives in one repository. There is no website, package regist
 
 ## Learning
 
-- [awesome-rattle](https://github.com/Beig-Rules/awesome-rattle) - A-to-Z guide to Rattle: 12 chapters (language tour, contracts & proofs, AnTT, trust gaps, ideal use cases, ranked project ideas, complementary tools), 4 contract examples, deep-study notes and an honest AnTT test log. English + Persian. Disclosure: I am the author.
-- [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa) - Four small contract-first examples (saturating add, binary search, Persian digit conversion, Jalali leap year) with fa/en explanations; compiled and proved with the unofficial rattleup toolchain. Disclosure: I am the author.
-
 - [Rattlings](https://github.com/fkodom/rattlings) - Small exercises for reading, writing and proving Rattle, meant to be worked alongside the official guide. Every solution is proved by Rattle.
 - [Rattle by Example](https://rattlebyexample.com/) - Sixty-four annotated examples, each ending with an exercise ([source](https://github.com/drpaneas/rattlebyexample)).
 - [rattle-by-example](https://mikamika06.github.io/rattle-by-example/) - A map of the release, Rattle for Rust programmers, and nineteen of upstream's test programs explained one per page ([source](https://github.com/mikamika06/rattle-by-example)).
@@ -131,6 +129,8 @@ Everything official lives in one repository. There is no website, package regist
 - [How to build a cubical proof checker](https://agent-wrap.github.io/anttts/) - An eighteen-chapter interactive book for TypeScript programmers who have never used a proof assistant. The checker it builds is listed under AnTT projects.
 - [rattle-lang.org](https://rattle-lang.org/) - A community field guide with a repository tour and walkthroughs of upstream `.rt` and `.antt` files ([source](https://github.com/rattle-community/rattle-lang.org)).
 - [rattle-cheatsheet](https://github.com/Ezra-Zhao/rattle-cheatsheet) - A one-page cheat sheet in Simplified Chinese covering contracts, AnTT, the x86 model and the project's stated limits.
+- [Rattle guide, A to Z](https://beig-rules.github.io/awesome-rattle/) - Twelve chapters in English on the language, contracts and proofs, AnTT, trust gaps, use cases and project ideas, with a Persian summary and glossary ([source](https://github.com/Beig-Rules/awesome-rattle)).
+- [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa) - Seven small contract-first examples with Persian and English explanations, such as binary search and Jalali calendar rules. Compiled and proved with an unofficial prebuilt toolchain, with a log of how its checksums were checked.
 
 ## Articles and discussion
 
@@ -174,6 +174,7 @@ A proof shows that code meets its contract, not that the contract asks for the r
 - [codeql-rattle](https://github.com/flisk-sh/codeql-rattle) - Lexer-based checks of `.rt` and Bazel files that report to GitHub code scanning through SARIF. It does not use CodeQL.
 - [rattle-specgap](https://github.com/Mukkandi-Sridhar/rattle-specgap) - Differential fuzzing of AnTT's fast kernel against its proved kernel, and fuzzing of the grammar specification for gaps between text and intent.
 - [Guarantee Lab](https://github.com/trapperl/guarantee-lab) - A research prototype that checks a small Rattle function and its contract against an independent policy over every input, using its own interpreter for a limited fragment.
+- [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) - A Rust CLI for porting one pure function: it records the original, replays recorded and held-out inputs against the port, mines candidate contracts and has Rattle prove the accepted ones. Its gate is tested against fifteen deliberately cheating ports. Limited to functions over unsigned integers and booleans.
 
 ### AI agents
 
@@ -214,13 +215,24 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [rattle-json](https://github.com/Zdgsd/rattle-json) - JSON parsing and emitting as a dialect port: proved safe, not proved correct.
 - [parquet-rt](https://github.com/relationalproof/parquet-rt) - An experimental in-memory Parquet reader and writer for flat tables of required `INT64` columns, uncompressed. Contracts cover page sizes and bounds checks, the rest is tested against arrow-rs with no end-to-end proof. README mostly in Traditional Chinese.
 - [rattle-png](https://github.com/image-rt/rattle-png) - An experimental standalone PNG codec in Rattle and AnTT.
-- [coilson](https://github.com/iluebbe/coilson) - JSON from RFC 8259, built and proved by Rattle, with contracts that say which texts are read and as what. `get` and the number conversions have no contract yet. Eight sibling libraries are proved too: [coilback](https://github.com/iluebbe/coilback) for Hex and Base64, [coilcsv](https://github.com/iluebbe/coilcsv) for CSV, [coiltile](https://github.com/iluebbe/coiltile) for QR codes, [coilmend](https://github.com/iluebbe/coilmend) for Reed-Solomon codes, [coildate](https://github.com/iluebbe/coildate) for dates, [coildiff](https://github.com/iluebbe/coildiff) for diffs, [coilroute](https://github.com/iluebbe/coilroute) for shortest paths and [coilregex](https://github.com/iluebbe/coilregex) for regular expressions.
+- [coilson](https://github.com/iluebbe/coilson) - JSON per RFC 8259, with proved contracts that say which texts are read and as what tree, and that writing reads back. `get` and the number conversions have no contract yet.
+- [coilcsv](https://github.com/iluebbe/coilcsv) - CSV per RFC 4180, proved to read exactly the texts its specification calls CSV and to read back what it writes.
+- [coilback](https://github.com/iluebbe/coilback) - Hex and Base64 per RFC 4648, with a proved round trip and a strict Base64 decoder that takes only what the encoder writes.
+- [coiltile](https://github.com/iluebbe/coiltile) - A QR code encoder proved to draw the standard's picture in the smallest version that fits, from which a specified reader gets the text back. It promises nothing about what a camera sees.
 
 ### Text, cryptography and randomness
 
 - [rattle-hangul](https://github.com/kmsk99/rattle-hangul) - A port of the es-hangul Korean text library in which every function is proved to match its specification and to terminate without panics.
 - [sidewinder](https://github.com/oddurs/sidewinder) - ChaCha20 in scalar, SIMD and AVX2 tiers, each proved equivalent to one RFC 8439 specification.
 - [rattle-rng](https://github.com/ngomes82/rattle-rng) - Seeded SplitMix32 and SplitMix64 generators with constant-time random access, for deterministic simulation across workers.
+- [coilregex](https://github.com/iluebbe/coilregex) - Regular expressions with a search that never backtracks, proved to find the first match and its longest end.
+
+### Algorithms and data
+
+- [coildiff](https://github.com/iluebbe/coildiff) - Myers' diff of two lists, proved to turn one into the other and that no edit script is shorter.
+- [coilroute](https://github.com/iluebbe/coilroute) - Dijkstra's shortest paths, proved to return a route that exists and that none is cheaper. The running time is not proved.
+- [coilmend](https://github.com/iluebbe/coilmend) - Reed-Solomon codes over bytes, as QR codes use them, with proved contracts for parity and for mending errors and gaps up to the code's limit.
+- [coildate](https://github.com/iluebbe/coildate) - Gregorian calendar dates with proved day numbering, weekdays and ISO 8601 reading and writing.
 
 ## Programs
 
