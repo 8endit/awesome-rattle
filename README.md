@@ -29,7 +29,10 @@ Every link was opened before it was listed, last on 2026-12-19. A project's stat
   - [Serialization and formats](#serialization-and-formats)
   - [Text, cryptography and randomness](#text-cryptography-and-randomness)
 - [Programs](#programs)
-  - [Built by Rattle](#built-by-rattle)
+  - [Servers and databases](#servers-and-databases)
+  - [Virtual machines and compilers](#virtual-machines-and-compilers)
+  - [Graphics and games](#graphics-and-games)
+  - [Applications and experiments](#applications-and-experiments)
   - [Rust-dialect ports awaiting a Rattle build](#rust-dialect-ports-awaiting-a-rattle-build)
 - [AnTT projects](#antt-projects)
 - [Benchmarks](#benchmarks)
@@ -190,6 +193,8 @@ A proof shows that code meets its contract, not that the contract asks for the r
 
 ### Async and web
 
+Reusable runtimes and frameworks. Complete servers are listed under Programs, in Servers and databases.
+
 - [Rokio](https://github.com/KiwiPopLLC/rokio) - A single-threaded async runtime with scoped task groups. Experimental, and built without proofs.
 - [coil](https://github.com/chalfel/coil) - A thread-per-core async runtime with timers, channels and TCP. Builds with every proof checked, so it is proved memory safe, and has no functional contracts yet.
 - [ratio](https://github.com/xuckless/ratio) - An async I/O runtime on io_uring with stackless tasks on work-stealing workers, being proved in stages.
@@ -211,25 +216,36 @@ A proof shows that code meets its contract, not that the contract asks for the r
 
 ## Programs
 
-### Built by Rattle
+According to their READMEs, the projects in the first four groups build with Rattle's compiler. How much of each is proved varies, and each description says what is known.
 
-- [rattlesnake](https://github.com/BastianMIllan/rattlesnake) - A Solana sBPF virtual machine whose interpreter carries a theorem that it stops where a formal sBPF specification says, in the same state. The specification is tested against Agave.
+### Servers and databases
+
 - [ratdis](https://github.com/mikolalysenko/ratdis) - A minimal Redis-compatible string cache over RESP2 and RESP3, with a proof ledger and release criteria. Work in progress.
 - [ratgnix](https://github.com/mikolalysenko/ratgnix) - A research experiment toward an nginx-like reverse proxy whose `main` is proved never to panic, with a written proof plan.
 - [RattleKV](https://github.com/relationalproof/RattleKV) - An experimental in-memory key-value server that speaks a subset of Redis's RESP2, with AnTT proofs of its storage operations and byte-for-byte comparisons against Redis 7.2.4.
-- [RattleWire](https://github.com/relationalproof/RattleWire) - A loopback-only HTTP/1.1 and WebSocket echo server that compares a pure Rattle epoll server with an experimental io_uring host over one protocol parser.
+- [RattleWire](https://github.com/relationalproof/RattleWire) - A loopback-only HTTP/1.1 and WebSocket echo server that compares a pure Rattle epoll loop with an experimental io_uring host over one protocol parser. The proof covers the frame-length contract, and the io_uring build has no end-to-end verdict.
 - [QEDB](https://github.com/relationalproof/qedb) - An alpha SQL database with a B+ tree, snapshot isolation and a write-ahead log, with machine-checked contracts for selected parts of the engine. Supports one table with two integer columns so far.
+
+### Virtual machines and compilers
+
+- [rattlesnake](https://github.com/BastianMIllan/rattlesnake) - A Solana sBPF virtual machine whose interpreter carries a theorem that it stops where a formal sBPF specification says, in the same state. The specification is tested against Agave.
 - [otp-rattle](https://github.com/jaher/otp-rattle) - A BEAM virtual machine that loads `erlc`-compiled bytecode, with invariants proved in AnTT. Its scope note separates what is proved from what is only compiled and run.
-- [rattle-tckn-iban](https://github.com/berkayvuran/rattle-tckn-iban) - Validators for Turkish national ID numbers and IBANs, proved to return what the published rules say. Includes a log of building the compiler on free GitHub runners.
 - [rattle-automata](https://github.com/aarondcarr/rattle-automata) - A cellular automaton proved to follow its rule, and a toy language with a compiler to a stack machine proved to preserve meaning.
-- [Abacus and Slate](https://github.com/IndyWH/abacus-and-slate) - A calculator and a plain-text word processor whose engine and document core are proved in Rattle. The windows are Rust, tested and not proved.
+
+### Graphics and games
+
 - [andrewframes](https://github.com/Bndrwe/andrewframes) - Motion graphics from a text file: a rasterizer, TrueType parser and sound synthesizer in one Rattle program.
-- [rattledex](https://github.com/Decryptu/rattledex) - A terminal Pokémon sprite viewer ported from Zig and Go versions to compare the languages, built as a proved program.
-- [Lanternwold](https://github.com/mikamika06/lanternwold) - A 3D voxel sandbox in the Rust dialect whose proved build passes. The verdict covers freedom from undefined behaviour, not game logic.
-- [FangEngine](https://github.com/Amir-BK/FangEngine) - A minimal software 3D engine with an asteroids game, compiled by Rattle without proofs.
 - [RattleSnake](https://github.com/SamG-Coder/RattleSnake) - A modular desktop game engine targeting Windows x64 and, experimentally, Linux, with [two playable demos](https://github.com/SamG-Coder/RattleSnake-Demos).
-- [gjc-rattle](https://github.com/yazzang-homelab/gjc-rattle) - Eight `#[total]` AVX2 byte-scanning functions from a coding agent's hot path, benchmarked against its TypeScript and Rust versions.
+- [FangEngine](https://github.com/Amir-BK/FangEngine) - A minimal software 3D engine with an asteroids game, compiled by Rattle without proofs.
+- [Lanternwold](https://github.com/mikamika06/lanternwold) - A 3D voxel sandbox in the Rust dialect whose proved build passes. The verdict covers freedom from undefined behaviour, not game logic.
+- [rattledex](https://github.com/Decryptu/rattledex) - A terminal Pokémon sprite viewer ported from Zig and Go versions to compare the languages, built as a proved program.
 - [Rattle to WebAssembly](https://github.com/justbecauselabs/rattle-wasm) - Eight modules of upstream's ray tracer translated through Rust to WebAssembly, with browser demos and a benchmark.
+
+### Applications and experiments
+
+- [Abacus and Slate](https://github.com/IndyWH/abacus-and-slate) - A calculator and a plain-text word processor whose engine and document core are proved in Rattle. The windows are Rust, tested and not proved.
+- [rattle-tckn-iban](https://github.com/berkayvuran/rattle-tckn-iban) - Validators for Turkish national ID numbers and IBANs, proved to return what the published rules say. Includes a log of building the compiler on free GitHub runners.
+- [gjc-rattle](https://github.com/yazzang-homelab/gjc-rattle) - Eight `#[total]` AVX2 byte-scanning functions from a coding agent's hot path, benchmarked against its TypeScript and Rust versions.
 
 ### Rust-dialect ports awaiting a Rattle build
 
