@@ -121,7 +121,7 @@ Everything official lives in one repository. There is no website, package regist
 ## Learning
 
 - [awesome-rattle](https://github.com/Beig-Rules/awesome-rattle) - A-to-Z guide to Rattle: 12 chapters (language tour, contracts & proofs, AnTT, trust gaps, ideal use cases, ranked project ideas, complementary tools), 4 contract examples, deep-study notes and an honest AnTT test log. English + Persian. Disclosure: I am the author.
-- [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa) - Four small contract-first examples (saturating add, binary search, Persian digit conversion, Jalali leap year) with fa/en explanations; honestly uncompiled (bootstrap needs 32 GiB). Disclosure: I am the author.
+- [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa) - Four small contract-first examples (saturating add, binary search, Persian digit conversion, Jalali leap year) with fa/en explanations; compiled and proved with the unofficial rattleup toolchain. Disclosure: I am the author.
 
 - [Rattlings](https://github.com/fkodom/rattlings) - Small exercises for reading, writing and proving Rattle, meant to be worked alongside the official guide. Every solution is proved by Rattle.
 - [Rattle by Example](https://rattlebyexample.com/) - Sixty-four annotated examples, each ending with an exercise ([source](https://github.com/drpaneas/rattlebyexample)).
