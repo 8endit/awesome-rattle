@@ -265,6 +265,7 @@ According to their READMEs, the projects in the first four groups build with Rat
 - [Abacus and Slate](https://github.com/IndyWH/abacus-and-slate) - A calculator and a plain-text word processor whose engine and document core are proved in Rattle. The windows are Rust, tested and not proved.
 - [rattle-tckn-iban](https://github.com/berkayvuran/rattle-tckn-iban) - Validators for Turkish national ID numbers and IBANs, proved to return what the published rules say. Includes a log of building the compiler on free GitHub runners.
 - [gjc-rattle](https://github.com/yazzang-homelab/gjc-rattle) - Eight `#[total]` AVX2 byte-scanning functions from a coding agent's hot path, benchmarked against its TypeScript and Rust versions.
+- [Certus](https://github.com/relationalproof/certus) - A research prototype of a browser runtime for AI agents, with a CLI and an MCP server. Proofs cover the action engine's snapshot, node-identity and click-budget checks and the network policy's decisions, not DNS, TLS, JavaScript or what a click does.
 
 ### Rust-dialect ports awaiting a Rattle build
 
