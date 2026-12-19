@@ -195,6 +195,7 @@ A proof shows that code meets its contract, not that the contract asks for the r
 - [sidewinder](https://github.com/oddurs/sidewinder) - ChaCha20 in scalar, SIMD and AVX2 tiers, each proved equivalent to one RFC 8439 specification.
 - [rattle-rng](https://github.com/ngomes82/rattle-rng) - Seeded SplitMix32 and SplitMix64 generators with constant-time random access, for deterministic simulation across workers.
 - [rattle-png](https://github.com/image-rt/rattle-png) - An experimental standalone PNG codec in Rattle and AnTT.
+- [Rason](https://github.com/relationalproof/rason) - An experimental JSON parser and serializer with borrowed strings and typed derives. AnTT proofs cover selected operations such as number recognition and SIMD string scanning, and it is tested against JSONTestSuite.
 - [rattle-json](https://github.com/Zdgsd/rattle-json) - JSON parsing and emitting as a dialect port: proved safe, not proved correct.
 
 ## Programs
