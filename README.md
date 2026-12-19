@@ -211,6 +211,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [rattle-json](https://github.com/Zdgsd/rattle-json) - JSON parsing and emitting as a dialect port: proved safe, not proved correct.
 - [parquet-rt](https://github.com/relationalproof/parquet-rt) - An experimental in-memory Parquet reader and writer for flat tables of required `INT64` columns, uncompressed. Contracts cover page sizes and bounds checks, the rest is tested against arrow-rs with no end-to-end proof. README mostly in Traditional Chinese.
 - [rattle-png](https://github.com/image-rt/rattle-png) - An experimental standalone PNG codec in Rattle and AnTT.
+- [coilson](https://github.com/iluebbe/coilson) - JSON from RFC 8259, built and proved by Rattle, with contracts that say which texts are read and as what. `get` and the number conversions have no contract yet. Eight sibling libraries are proved too: [coilback](https://github.com/iluebbe/coilback) for Hex and Base64, [coilcsv](https://github.com/iluebbe/coilcsv) for CSV, [coiltile](https://github.com/iluebbe/coiltile) for QR codes, [coilmend](https://github.com/iluebbe/coilmend) for Reed-Solomon codes, [coildate](https://github.com/iluebbe/coildate) for dates, [coildiff](https://github.com/iluebbe/coildiff) for diffs, [coilroute](https://github.com/iluebbe/coilroute) for shortest paths and [coilregex](https://github.com/iluebbe/coilregex) for regular expressions.
 
 ### Text, cryptography and randomness
 
