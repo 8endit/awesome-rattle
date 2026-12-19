@@ -207,6 +207,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [Ravel](https://github.com/KiwiPopLLC/ravel) - Format-independent serialization with derive macros, after Serde's data model. [Ravel JSON](https://github.com/KiwiPopLLC/ravel-json) is its JSON adapter.
 - [Rason](https://github.com/relationalproof/rason) - An experimental JSON parser and serializer with borrowed strings and typed derives. AnTT proofs cover selected operations such as number recognition and SIMD string scanning, and it is tested against JSONTestSuite.
 - [rattle-json](https://github.com/Zdgsd/rattle-json) - JSON parsing and emitting as a dialect port: proved safe, not proved correct.
+- [parquet-rt](https://github.com/relationalproof/parquet-rt) - An experimental in-memory Parquet reader and writer for flat tables of required `INT64` columns, uncompressed. Contracts cover page sizes and bounds checks, the rest is tested against arrow-rs with no end-to-end proof. README mostly in Traditional Chinese.
 - [rattle-png](https://github.com/image-rt/rattle-png) - An experimental standalone PNG codec in Rattle and AnTT.
 
 ### Text, cryptography and randomness
