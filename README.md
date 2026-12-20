@@ -204,7 +204,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 
 - [Rokio](https://github.com/KiwiPopLLC/rokio) - A single-threaded async runtime with scoped task groups. Experimental, and built without proofs.
 - [coil](https://github.com/chalfel/coil) - A thread-per-core async runtime with timers, channels and TCP. Builds with every proof checked, so it is proved memory safe, and has no functional contracts yet.
-- [ratio](https://github.com/xuckless/ratio) - An async I/O runtime on io_uring with stackless tasks on work-stealing workers, being proved in stages.
+- [ratio](https://github.com/xuckless/ratio) - An async I/O runtime with stackless tasks on work-stealing workers, over a C driver for io_uring, kqueue and IOCP, with TCP, UDP and Unix sockets. Every module builds with proofs checked: the task and op lifecycles are proved, while parts of the scheduler are not yet proved free of panics. The Rattle side runs on x86-64 Linux only.
 - [Raxum](https://github.com/KiwiPopLLC/raxum) - An experimental HTTP router that runs on Rokio.
 - [Fang](https://github.com/grandimam/fang) - A Flask-like web framework built on a request parser that is proved safe.
 - [RattleWire](https://github.com/relationalproof/RattleWire) - An HTTP/1.1 and WebSocket library in three crates: a protocol core for applications that own their event loop, an epoll runtime and a handler API. Contracts cover WebSocket decoding, encoding and fragment assembly. HTTP verification is partial, and builds joined with the experimental io_uring host have no end-to-end verdict.
