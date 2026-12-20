@@ -182,7 +182,7 @@ A proof shows that code meets its contract, not that the contract asks for the r
 - [AGENTS.md](https://github.com/anthropics/rattle/blob/main/AGENTS.md) - Upstream's note to agents: Rattle and AnTT are not Rust, Lean or Agda, so read the matching skill first.
 - [rattle-skill](https://github.com/gizmax/rattle-skill) - A Rattle and AnTT skill packaged for Codex, Claude Code and Claude.ai, with reference guides and a project generator.
 - [proofloop](https://github.com/vpetreski/proofloop) - A harness in which a person reviews a short spec, Claude writes the implementation and proof, and AnTT decides. Publishes per-model results.
-- [Sistrum](https://github.com/relationalproof/sistrum) - A referee for agents that port Rust crates to Rattle. It lists the original's public functions, rebuilds each step clean with the proofs, and never lowers a rung that was reached. A first version, with pilot runs but no finished evaluation.
+- [Sistrum](https://github.com/relationalproof/sistrum) - A referee for agents that port libraries to Rattle. It lists the original's public functions, rebuilds each step clean with the proofs, and never lowers a rung that was reached. A first version, tried on one Rust crate and one C library, with no finished evaluation.
 - [StellarFirm Rattle Lab](https://github.com/astrocodelp/stellarfirm-rattle-lab) - An MCP server for `antt check`, `info`, `type`, `nf` and `fmt`, and a GitHub Action that checks AnTT projects in CI.
 
 ## Ports and backends
