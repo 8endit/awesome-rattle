@@ -122,7 +122,7 @@ Everything official lives in one repository. There is no website, package regist
 ## Learning
 
 - [Rattlings](https://github.com/fkodom/rattlings) - Small exercises for reading, writing and proving Rattle, meant to be worked alongside the official guide. Every solution is proved by Rattle.
-- [Rattle by Example](https://rattlebyexample.com/) - Sixty-four annotated examples, each ending with an exercise ([source](https://github.com/drpaneas/rattlebyexample)).
+- [Rattle by Example](https://rattlebyexample.com/) - Each of 78 illustrated lessons pairs a small code change with its recorded outcome, from a failed proof to a successful run ([source](https://github.com/drpaneas/rattlebyexample)).
 - [rattle-by-example](https://mikamika06.github.io/rattle-by-example/) - A map of the release, Rattle for Rust programmers, and nineteen of upstream's test programs explained one per page ([source](https://github.com/mikamika06/rattle-by-example)).
 - [Proofs All the Way Down](https://jsl.github.io/rattle-book/) - A fifteen-chapter book on the ideas inside the compiler, with a box per chapter saying what is proved, tested, trusted or only argued ([source](https://github.com/jsl/rattle-book)).
 - [Rattle: A Beginner's Book of Proofs](https://github.com/lordxmen2k/Rattle-Book) - Thirty chapters with exercises, from a first program to a verified build. Its listings are slices of upstream at a pinned commit.
