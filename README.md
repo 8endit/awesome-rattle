@@ -122,7 +122,7 @@ Everything official lives in one repository. There is no website, package regist
 ## Learning
 
 - [Rattlings](https://github.com/fkodom/rattlings) - Small exercises for reading, writing and proving Rattle, meant to be worked alongside the official guide. Every solution is proved by Rattle.
-- [Rattle by Example](https://rattlebyexample.com/) - Sixty-four annotated examples, each ending with an exercise ([source](https://github.com/drpaneas/rattlebyexample)).
+- [Rattle by Example](https://rattlebyexample.com/) - Each of 78 illustrated lessons pairs a small code change with its recorded outcome, from a failed proof to a successful run ([source](https://github.com/drpaneas/rattlebyexample)).
 - [rattle-by-example](https://mikamika06.github.io/rattle-by-example/) - A map of the release, Rattle for Rust programmers, and nineteen of upstream's test programs explained one per page ([source](https://github.com/mikamika06/rattle-by-example)).
 - [Proofs All the Way Down](https://jsl.github.io/rattle-book/) - A fifteen-chapter book on the ideas inside the compiler, with a box per chapter saying what is proved, tested, trusted or only argued ([source](https://github.com/jsl/rattle-book)).
 - [Rattle: A Beginner's Book of Proofs](https://github.com/lordxmen2k/Rattle-Book) - Thirty chapters with exercises, from a first program to a verified build. Its listings are slices of upstream at a pinned commit.
@@ -131,6 +131,7 @@ Everything official lives in one repository. There is no website, package regist
 - [rattle-cheatsheet](https://github.com/Ezra-Zhao/rattle-cheatsheet) - A one-page cheat sheet in Simplified Chinese covering contracts, AnTT, the x86 model and the project's stated limits.
 - [Rattle guide, A to Z](https://beig-rules.github.io/awesome-rattle/) - Twelve chapters in English on the language, contracts and proofs, AnTT, trust gaps, use cases and project ideas, with a Persian summary and glossary ([source](https://github.com/Beig-Rules/awesome-rattle)).
 - [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa) - Seven small contract-first examples with Persian and English explanations, such as binary search and Jalali calendar rules. Compiled and proved with an unofficial prebuilt toolchain, with a log of how its checksums were checked.
+- [Understanding Rattle](https://devanshupardeshi.github.io/understanding-rattle/) - The build-rattle skill and 11 chapters guide AI agents through building complete Rattle applications, from requirements to implementation, AnTT contracts and tests ([source](https://github.com/Devanshupardeshi/understanding-rattle)).
 
 ## Articles and discussion
 
@@ -164,6 +165,7 @@ Upstream ships no binaries, and estimates four to six hours for a bootstrap on 1
 - [rules_rattle](https://github.com/TraceMachina/rules_rattle) - Bazel 9 rules that expose upstream's crate, proof, test and FFI rules and add rules for interface builds, MIR collection and output tests.
 - [hiss](https://github.com/mikamika06/hiss) - A cargo-like build tool with `build`, `run`, `prove` and `test` that runs the compiler's own steps without Bazel.
 - [rattle-pm](https://github.com/Zdgsd/rattle-pm) - A prototype package manager in which a package is a tagged Git repository and the lockfile pins revision and content hash.
+- [maraca](https://maraca.dev/) - Unofficial package manager, build driver, and source registry for Rattle crates, programs, and AnTT libraries, with `Seed.toml` manifests, `Seed.lock` pinning, and a native build, prove, and test runner that works against any local Rattle checkout without Bazel ([source](https://github.com/apenugon/maraca)).
 
 ### Review and auditing
 
@@ -203,7 +205,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 
 - [Rokio](https://github.com/KiwiPopLLC/rokio) - A single-threaded async runtime with scoped task groups. Experimental, and built without proofs.
 - [coil](https://github.com/chalfel/coil) - A thread-per-core async runtime with timers, channels and TCP. Builds with every proof checked, so it is proved memory safe, and has no functional contracts yet.
-- [ratio](https://github.com/xuckless/ratio) - An async I/O runtime on io_uring with stackless tasks on work-stealing workers, being proved in stages.
+- [ratio](https://github.com/xuckless/ratio) - An async I/O runtime with stackless tasks on work-stealing workers, over a C driver for io_uring, kqueue and IOCP, with TCP, UDP and Unix sockets. Every module builds with proofs checked: the task and op lifecycles are proved, while parts of the scheduler are not yet proved free of panics. The Rattle side runs on x86-64 Linux only.
 - [rattle-async](https://github.com/danieljohnmorris/rattle-async) - A pure-Rattle, zero-C async runtime and shared core (`rattle_async_core`) supporting `arm64-macos` (`kqueue`/`poll`), `aarch64-linux` (`0` LSE), and `x86_64-linux` across six modes (`CurrentThread`, `LocalSet`, `MultiThread` with lock-free Vyukov deque and inline reactor parking, `ThreadPerCore` with `SO_REUSEPORT`, lock-free ring-per-thread Linux `LocalIoUring`, and `SimCluster` virtual-clock fault simulation). Six `#![total]` protocol kernels (`core`, `sync`, `uring`, `scale`, `channels`, `laws`) pass `rattle verdict` with zero axioms and 54 rejected mutation checks across 3 targets, and the base crates are published to `maraca.dev`; the OS reactor drivers compile unproved and are covered by cross-target tests.
 - [rattle-h2](https://github.com/danieljohnmorris/rattle-h2) - Pure-Rattle, zero-C, zero-`unsafe` multiplexed HTTP/2 (RFC 9113), HPACK (RFC 7541 with canonical Huffman decoding), and WebSocket (RFC 6455) built on `rattle-async` and `rattle-tls`. A standalone `#![total]` kernel proves the 7-state stream FSM, stream-ID monotonicity, 31-bit flow-control windows, CVE-2023-44487 Rapid-Reset cap, HPACK table bound, and WebSocket control-frame limits (`0` axioms, `18/18` rejected mutations across 3 targets); the async I/O layer compiles unproved and passes live `curl --http2-prior-knowledge` (`nghttp2`) interop and `SimCluster` Rapid-Reset tests.
 - [Raxum](https://github.com/KiwiPopLLC/raxum) - An experimental HTTP router that runs on Rokio.
@@ -238,6 +240,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [coilroute](https://github.com/iluebbe/coilroute) - Dijkstra's shortest paths, proved to return a route that exists and that none is cheaper. The running time is not proved.
 - [coilmend](https://github.com/iluebbe/coilmend) - Reed-Solomon codes over bytes, as QR codes use them, with proved contracts for parity and for mending errors and gaps up to the code's limit.
 - [coildate](https://github.com/iluebbe/coildate) - Gregorian calendar dates with proved day numbering, weekdays and ISO 8601 reading and writing.
+- [Diamondback](https://machatter1.github.io/rattle-queue/) ([source](https://github.com/MacHatter1/rattle-queue)) - In-memory job queue with proved per-job contracts for leases and completion. The browser replays a JavaScript model against recorded native results.
 
 ## Programs
 
@@ -249,6 +252,7 @@ According to their READMEs, the projects in the first four groups build with Rat
 - [ratgnix](https://github.com/mikolalysenko/ratgnix) - A research experiment toward an nginx-like reverse proxy whose `main` is proved never to panic, with a written proof plan.
 - [RattleKV](https://github.com/relationalproof/RattleKV) - An experimental in-memory key-value server that speaks a subset of Redis's RESP2, with AnTT proofs of its storage operations and byte-for-byte comparisons against Redis 7.2.4.
 - [QEDB](https://github.com/relationalproof/qedb) - An alpha SQL database with a B+ tree, snapshot isolation and a write-ahead log, with machine-checked contracts for selected parts of the engine. Supports one table with two integer columns so far.
+- [RattleSQL](https://rattlesql.dev/) - A SQLite-compatible database being built from scratch in Rattle. The current engine is read-only, with a machine-checked proof of its variable-length integer decoder ([source](https://github.com/RattleSQL/RattleSQL)).
 
 ### Virtual machines and compilers
 
