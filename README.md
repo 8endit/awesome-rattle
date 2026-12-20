@@ -164,6 +164,7 @@ Upstream ships no binaries, and estimates four to six hours for a bootstrap on 1
 - [rules_rattle](https://github.com/TraceMachina/rules_rattle) - Bazel 9 rules that expose upstream's crate, proof, test and FFI rules and add rules for interface builds, MIR collection and output tests.
 - [hiss](https://github.com/mikamika06/hiss) - A cargo-like build tool with `build`, `run`, `prove` and `test` that runs the compiler's own steps without Bazel.
 - [rattle-pm](https://github.com/Zdgsd/rattle-pm) - A prototype package manager in which a package is a tagged Git repository and the lockfile pins revision and content hash.
+- [maraca](https://maraca.dev/) - Unofficial package manager, build driver, and source registry for Rattle crates, programs, and AnTT libraries, with `Seed.toml` manifests, `Seed.lock` pinning, and a native build, prove, and test runner that works against any local Rattle checkout without Bazel ([source](https://github.com/apenugon/maraca)).
 
 ### Review and auditing
 
