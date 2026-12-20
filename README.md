@@ -245,6 +245,7 @@ According to their READMEs, the projects in the first four groups build with Rat
 - [ratgnix](https://github.com/mikolalysenko/ratgnix) - A research experiment toward an nginx-like reverse proxy whose `main` is proved never to panic, with a written proof plan.
 - [RattleKV](https://github.com/relationalproof/RattleKV) - An experimental in-memory key-value server that speaks a subset of Redis's RESP2, with AnTT proofs of its storage operations and byte-for-byte comparisons against Redis 7.2.4.
 - [QEDB](https://github.com/relationalproof/qedb) - An alpha SQL database with a B+ tree, snapshot isolation and a write-ahead log, with machine-checked contracts for selected parts of the engine. Supports one table with two integer columns so far.
+- [RattleSQL](https://rattlesql.dev/) - A SQLite-compatible database being built from scratch in Rattle. The current engine is read-only, with a machine-checked proof of its variable-length integer decoder ([source](https://github.com/RattleSQL/RattleSQL)).
 
 ### Virtual machines and compilers
 
