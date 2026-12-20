@@ -223,6 +223,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [coilcsv](https://github.com/iluebbe/coilcsv) - CSV per RFC 4180, proved to read exactly the texts its specification calls CSV and to read back what it writes.
 - [coilback](https://github.com/iluebbe/coilback) - Hex and Base64 per RFC 4648, with a proved round trip and a strict Base64 decoder that takes only what the encoder writes.
 - [coiltile](https://github.com/iluebbe/coiltile) - A QR code encoder proved to draw the standard's picture in the smallest version that fits, from which a specified reader gets the text back. It promises nothing about what a camera sees.
+- [rattle-mark](https://github.com/benelog/rattle-mark) - A Markdown library for CommonMark with GitHub's extensions, proved to write only fixed strings, escaped text and tags with listed attributes, never to panic and always to end. That the HTML is what CommonMark says is tested, not proved, as are the step counts that end 33 of its loops.
 
 ### Text, cryptography and randomness
 
