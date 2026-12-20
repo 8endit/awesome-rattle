@@ -211,6 +211,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [Fang](https://github.com/grandimam/fang) - A Flask-like web framework built on a request parser that is proved safe.
 - [RattleWire](https://github.com/relationalproof/RattleWire) - An HTTP/1.1 and WebSocket library in three crates: a protocol core for applications that own their event loop, an epoll runtime and a handler API. Contracts cover WebSocket decoding, encoding and fragment assembly. HTTP verification is partial, and builds joined with the experimental io_uring host have no end-to-end verdict.
 - [Akashi](https://github.com/relationalproof/akashi) - An experimental HTTP framework with a Hono-inspired API, middleware and an epoll runtime. Proofs cover the radix router against a linear-scan specification and the HTTP parser against a byte-level one. The rest relies on tests.
+- [Keratine](https://github.com/benelog/keratine) - A web framework that serves HTTP/1.1 and HTTP/2, in cleartext and over its own TLS 1.3, with an HTTP client, templates, OpenTelemetry tracing and drivers for SQLite, MySQL, PostgreSQL and libSQL. Every crate is proved memory safe, and the HTTP head parser, HTTP/2 frames, HPACK and JSON have proved contracts; the rest relies on tests.
 
 ### Serialization and formats
 
