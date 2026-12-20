@@ -234,6 +234,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [coilroute](https://github.com/iluebbe/coilroute) - Dijkstra's shortest paths, proved to return a route that exists and that none is cheaper. The running time is not proved.
 - [coilmend](https://github.com/iluebbe/coilmend) - Reed-Solomon codes over bytes, as QR codes use them, with proved contracts for parity and for mending errors and gaps up to the code's limit.
 - [coildate](https://github.com/iluebbe/coildate) - Gregorian calendar dates with proved day numbering, weekdays and ISO 8601 reading and writing.
+- [Diamondback](https://machatter1.github.io/rattle-queue/) ([source](https://github.com/MacHatter1/rattle-queue)) - In-memory job queue with proved per-job contracts for leases and completion. The browser replays a JavaScript model against recorded native results.
 
 ## Programs
 
