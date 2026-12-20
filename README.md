@@ -131,6 +131,7 @@ Everything official lives in one repository. There is no website, package regist
 - [rattle-cheatsheet](https://github.com/Ezra-Zhao/rattle-cheatsheet) - A one-page cheat sheet in Simplified Chinese covering contracts, AnTT, the x86 model and the project's stated limits.
 - [Rattle guide, A to Z](https://beig-rules.github.io/awesome-rattle/) - Twelve chapters in English on the language, contracts and proofs, AnTT, trust gaps, use cases and project ideas, with a Persian summary and glossary ([source](https://github.com/Beig-Rules/awesome-rattle)).
 - [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa) - Seven small contract-first examples with Persian and English explanations, such as binary search and Jalali calendar rules. Compiled and proved with an unofficial prebuilt toolchain, with a log of how its checksums were checked.
+- [Understanding Rattle](https://devanshupardeshi.github.io/understanding-rattle/) - The build-rattle skill and 11 chapters guide AI agents through building complete Rattle applications, from requirements to implementation, AnTT contracts and tests ([source](https://github.com/Devanshupardeshi/understanding-rattle)).
 
 ## Articles and discussion
 
