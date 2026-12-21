@@ -233,6 +233,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [coiltile](https://github.com/iluebbe/coiltile) - A QR code encoder proved to draw the standard's picture in the smallest version that fits, from which a specified reader gets the text back. It promises nothing about what a camera sees.
 - [rattle-lz4](https://github.com/liubf21/rattle-lz4) - LZ4 block compression and an AVX2 decoder, both decoders proved equal to one specification and the encoder proved to round-trip.
 - [html5-parser](https://github.com/olivetty/html5-parser) - An HTML5 tokenizer and tree builder, proved never to abort and always to end, that passes all html5lib tokenizer tests.
+- [rattle-mark](https://github.com/benelog/rattle-mark) - A Markdown library for CommonMark with GitHub's extensions, proved to write only fixed strings, escaped text and tags with listed attributes, never to panic and always to end. That the HTML is what CommonMark says is tested, not proved, as are the step counts that end 33 of its loops.
 
 ### Text, cryptography and randomness
 
