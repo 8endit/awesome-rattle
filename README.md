@@ -203,6 +203,7 @@ A proof shows that code meets its contract, not that the contract asks for the r
 - [rattle-arm](https://github.com/jiayaoqijia/rattle-arm) - A port to Apple silicon and to ARM Linux, with no virtual machine. Proofs end at MIR, and the steps from there to an ARM executable are trusted.
 - [rattle-power](https://github.com/Scottcjn/rattle-power) - A port to POWER, ARM and MIPS Linux and to macOS on Apple silicon. Whole programs built with it are tested, not proved.
 - [rattle-mir2c](https://github.com/cokeandrice/rattle-mir2c) - Translates a small subset of MIR into C11, with a fixed-point geometry kernel, its proofs, and builds for Android and iOS.
+- [relationalproof/rattle-wasm](https://github.com/relationalproof/rattle-wasm) - A WebAssembly backend for a scalar subset of MIR, `bool` and unsigned integers up to `u32`, with an SDK and an Akashi example on Cloudflare Workers. Nothing proves the backend, since the MIR that it reads carries no proof.
 
 ## Libraries
 
